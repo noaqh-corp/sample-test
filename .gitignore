@@ -21,3 +21,11 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Logs
+logs/
+dev.log
+tunnel.log
+
+# Spec (SDD documents)
+spec/

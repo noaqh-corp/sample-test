@@ -4,20 +4,46 @@
 	"version": "0.0.1",
 	"type": "module",
 	"scripts": {
-		"dev": "vite dev",
+		"dev": "bash scripts/dev.sh",
+		"kill": "bash scripts/kill.sh",
+		"reset:all": "bash scripts/reset-all.sh",
+		"dev:tunnel": "bash scripts/dev-tunnel.sh",
 		"build": "vite build",
 		"preview": "vite preview",
-		"prepare": "svelte-kit sync || echo ''",
+		"prepare": "husky",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"format": "prettier --write .",
+		"lint": "oxlint ."
+	},
+	"lint-staged": {
+		"*.{js,ts,svelte,json,css,scss,md}": [
+			"prettier --write"
+		]
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-auto": "^7.0.0",
 		"@sveltejs/kit": "^2.49.1",
 		"@sveltejs/vite-plugin-svelte": "^6.2.1",
+		"@tailwindcss/vite": "^4.1.18",
+		"@types/nodemailer": "^7.0.4",
+		"autoprefixer": "^10.4.23",
+		"husky": "^9.1.7",
+		"lint-staged": "^16.2.7",
+		"oxlint": "^1.36.0",
+		"postcss": "^8.5.6",
+		"prettier": "^3.7.4",
+		"prettier-plugin-svelte": "^3.4.1",
+		"prisma": "^6",
 		"svelte": "^5.45.6",
 		"svelte-check": "^4.3.4",
+		"tailwindcss": "^4.1.18",
 		"typescript": "^5.9.3",
 		"vite": "^7.2.6"
+	},
+	"dependencies": {
+		"@prisma/client": "^6",
+		"better-auth": "^1.4.10",
+		"nodemailer": "^7.0.12"
 	}
 }

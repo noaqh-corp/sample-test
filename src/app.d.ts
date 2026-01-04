@@ -1,12 +1,28 @@
-// See https://svelte.dev/docs/kit/types#app.d.ts
-// for information about these interfaces
 declare global {
 	namespace App {
-		// interface Error {}
-		// interface Locals {}
-		// interface PageData {}
-		// interface PageState {}
-		// interface Platform {}
+		interface Locals {
+			auth: () => Promise<{
+				user: {
+					id: string;
+					email: string;
+					name: string;
+					image?: string | null;
+					createdAt: Date;
+					updatedAt: Date;
+					emailVerified: boolean;
+				};
+				session: {
+					id: string;
+					token: string;
+					userId: string;
+					expiresAt: Date;
+					createdAt: Date;
+					updatedAt: Date;
+					ipAddress?: string | null;
+					userAgent?: string | null;
+				};
+			} | null>;
+		}
 	}
 }
 
