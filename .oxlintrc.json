@@ -1,0 +1,17 @@
+{
+	"$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
+	"extends": ["./node_modules/@noaqh/lint/.oxlintrc.json"],
+	"ignorePatterns": ["node_modules", "dist", "build", ".svelte-kit"],
+	"rules": {
+		"unicorn/require-module-specifiers": "off",
+		"no-control-regex": "off"
+	},
+	"overrides": [
+		{
+			"files": ["src/app.d.ts"],
+			"rules": {
+				"unicorn/require-module-specifiers": "off"
+			}
+		}
+	]
+}
